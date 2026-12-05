@@ -37,10 +37,10 @@
       </div>
 
       <ol class="steps">
-        <li><strong>ノートを入れる</strong><span>1分野ぶんの自分のノートを、ソースとして入れます。写真やPDF、打ち込んだまとめでかまいません。教科書や参考書の頁は入れません。</span></li>
-        <li><strong>指示文を送る</strong><span>下で目次を教科書の項目名に替え、指示文の全文をチャットに送ります。項目名と中身の数だけの表が返ってきます。</span></li>
-        <li><strong>言ってから送る</strong><span>項目ごとに、数を目安に中身を声に出すか書いてから、項目名を送ります。返ってきた中身と比べて全部言えた項目を○にし、×の項目名と言えなかった数を紙に控えます。</span></li>
-        <li><strong>翌日もう一度</strong><span>紙の項目名を見て中身を言い、同じチャットに項目名を送って確かめます。</span></li>
+        <li><strong>ノートを入れる</strong><span>自分のノートから1つの分野を選び、ソースとして入れます。写真でもPDFでも、打ち込んだまとめでもかまいません。教科書や参考書の頁は入れません。</span></li>
+        <li><strong>指示文を送る</strong><span>下で目次を教科書の項目名に書き替え、指示文の全文をチャットに送ります。項目名と中身の数だけの表が返ってきます。</span></li>
+        <li><strong>言ってから送る</strong><span>項目名の横の小さな数字は出典の印で、触れると中身が見えてしまうので、思い出すまで触れません。項目ごとに、表の数を目安に中身を声に出すか紙に書き出してから、項目名を送ります。返ってきた中身と比べて、全部言えた項目に○をつけ、言えなかった項目は名前と足りなかった数を紙に控えます。</span></li>
+        <li><strong>翌日</strong><span>控えた項目をもう一度思い出し、同じチャットに項目名を送って確かめます。</span></li>
       </ol>
 
       <div class="kit" id="kit-hide">
@@ -92,10 +92,10 @@
       </div>
 
       <ol class="steps">
-        <li><strong>ミスを3つ書いて送る</strong><span>下で、手を滑らせやすい計算を3つ、どこで何を間違えるかまで書き替えて、指示文の全文を送ります。</span></li>
-        <li><strong>解いて検算する</strong><span>解き終えたら、添えられた方法で検算します。合わなかった問題だけを解き直し、その番号を控えます。</span></li>
-        <li><strong>答え合わせ</strong><span>「答え合わせ」と送ります。答えが食い違うときや解けないときは、教科書の公式で解き直し、初めて知った自分の×の番号だけを別に控えます。</span></li>
-        <li><strong>翌朝</strong><span>「今日の分。昨日の×は4と5でした。」のように、控えた番号をまとめて同じチャットに送ります。間違えた計算を多めにした、新しい数値の問題が出てきます。</span></li>
+        <li><strong>ミスを3つ書いて送る</strong><span>下で、手を滑らせやすい計算を3つ、どの操作で何を間違えるのかまで書き替えて、指示文の全文を送ります。</span></li>
+        <li><strong>解いて検算する</strong><span>問題には検算の方法が添えられているので、解き終えたらまずそれで確かめ、合わなかった問題だけを解き直して番号を控えます。</span></li>
+        <li><strong>答え合わせ</strong><span>それから「答え合わせ」と送ります。食い違ったときや解けないときは教科書の公式で解き直し、そこで初めてわかった自分の×は別に控えます。</span></li>
+        <li><strong>翌朝</strong><span>同じチャットで、控えた番号をまとめて「今日の分。昨日の×は4と5でした。」のように送ります。間違えた計算が多めに入った問題が、新しい数値で返ってきます。</span></li>
       </ol>
 
       <div class="kit" id="kit-drill">
@@ -120,24 +120,24 @@
       <div class="paper reply" data-reply="day1"></div>
       <p class="after-note">第3問は、解けない問題でした（下の「AIの答えが間違っていたとき」）。</p>
 
-      <h4 class="sub-title">翌朝、「今日の分。昨日の×は4と5でした。」と送ったとき</h4>
+      <h4 class="sub-title">続けて「今日の分。昨日の×は4と5でした。」と送ったとき</h4>
       <div class="paper reply reply--short reply--plain" data-reply="day2Head"></div>
       <p class="after-note">三角関数が3題から4題に増え、数値はすべて新しくなりました。</p>
 
       <div class="kit log" id="log">
         <h3 class="kit-title">×を控える</h3>
-        <p class="kit-hint">検算で見つけた×と、答え合わせで初めて知った×を、日ごとに分けて控えます。本番には答え合わせがないので、減らしたいのは右の列の×です。</p>
+        <p class="kit-hint">検算で見つけた×と、答え合わせで初めてわかった×を、日ごとに分けて控えます。本番には答え合わせがないので、減らしたいのは右の列の×です。</p>
         <form class="log-form" id="log-form">
           <label class="field" for="log-date">日付<input id="log-date" type="date"></label>
           <label class="field" for="log-kensan">検算で見つけた×<small>問題の番号</small><input id="log-kensan" type="text" inputmode="numeric" placeholder="例：4" autocomplete="off"></label>
-          <label class="field" for="log-kotae">答え合わせで初めて知った×<small>自分の×とわかった番号だけ</small><input id="log-kotae" type="text" inputmode="numeric" placeholder="例：5" autocomplete="off"></label>
+          <label class="field" for="log-kotae">答え合わせで初めてわかった×<small>自分の×だった番号だけ</small><input id="log-kotae" type="text" inputmode="numeric" placeholder="例：5" autocomplete="off"></label>
           <button class="button primary" type="submit">控える</button>
         </form>
         <p class="kit-status" id="log-status" role="status" aria-live="polite"></p>
         <p class="log-empty" id="log-empty">まだ記録がありません。</p>
         <div class="table-scroll">
           <table class="log-table" id="log-table" hidden>
-            <thead><tr><th scope="col">日付</th><th scope="col">検算で見つけた×</th><th scope="col" class="col-later">答え合わせで初めて知った×</th></tr></thead>
+            <thead><tr><th scope="col">日付</th><th scope="col">検算で見つけた×</th><th scope="col" class="col-later">答え合わせで初めてわかった×</th></tr></thead>
             <tbody id="log-body"></tbody>
           </table>
         </div>
