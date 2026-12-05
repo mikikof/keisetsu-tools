@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="description" content="自分のノートから中身を伏せた点検表を、自分が手を滑らせる計算から毎朝の計算ドリルを、AIに作ってもらう方法を、実際の画面とそのまま使える指示文で紹介します。">
+  <title>最後の総チェック｜点検表と計算ドリルをAIで作る</title>
+  <link rel="icon" href="./icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <a class="skip-link" href="#hack1">本文へ進む</a>
+  <header class="site-header page-width">
+    <a class="wordmark" href="./index.html"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M6 4h14l6 6v18H6zM20 4v6h6M11 15h10M11 20h6"/><path d="M19 22l2.5 2.5L26 19" stroke-linecap="round" stroke-linejoin="round"/></svg></span><strong>最後の総チェック</strong></a>
+    <a class="button header-link" href="#log">×を控える</a>
+  </header>
+
+  <main class="page-width">
+    <section class="hero" aria-labelledby="hero-title">
+      <p class="eyebrow">2・3月合併号「最後の総チェック」</p>
+      <h1 class="hero-title" id="hero-title">最後は、<br>出せるかを確かめる。</h1>
+      <p class="hero-lead">自分のノートからは中身を伏せた点検表を、自分が手を滑らせる計算からは毎朝の計算ドリルを、AIに作ってもらいます。誌面で紹介した2つの方法を、実際の画面と、そのまま使える指示文で紹介します。うまくいかなかったときの手当てもまとめました。</p>
+      <nav class="hero-nav" aria-label="この頁の中">
+        <a class="hero-card" href="#hack1"><span class="hero-card-tag">Study Hack 1</span><strong>中身を伏せた点検表</strong><span>項目名と数だけを見て、中身を言えるか</span></a>
+        <a class="hero-card" href="#hack2"><span class="hero-card-tag">Study Hack 2</span><strong>毎朝の計算ドリル</strong><span>答え合わせの前に、検算で×を見つけられるか</span></a>
+      </nav>
+    </section>
+
+    
+    <section class="hack" id="hack1" aria-labelledby="hack1-title">
+      <div class="section-heading">
+        <span>Study Hack 1</span>
+        <h2 id="hack1-title">自分のノートから、項目名と数だけの表を作る</h2>
+        <p>Gemini Notebook（旧 NotebookLM）のチャットを使います。表には項目名と中身の数だけが出て、中身は項目名を送るまで伏せられます。</p>
+      </div>
+
+      <ol class="steps">
+        <li><strong>ノートを入れる</strong><span>1分野ぶんの自分のノートを、ソースとして入れます。写真やPDF、打ち込んだまとめでかまいません。教科書や参考書の頁は入れません。</span></li>
+        <li><strong>指示文を送る</strong><span>下で目次を教科書の項目名に替え、指示文の全文をチャットに送ります。項目名と中身の数だけの表が返ってきます。</span></li>
+        <li><strong>言ってから送る</strong><span>項目ごとに、数を目安に中身を声に出すか書いてから、項目名を送ります。返ってきた中身と比べて全部言えた項目を○にし、×の項目名と言えなかった数を紙に控えます。</span></li>
+        <li><strong>翌日もう一度</strong><span>紙の項目名を見て中身を言い、同じチャットに項目名を送って確かめます。</span></li>
+      </ol>
+
+      <div class="kit" id="kit-hide">
+        <h3 class="kit-title">指示文を作る</h3>
+        <label class="field" for="toc">目次<small>項目名を「／」で区切って並べます。例は化学（無機物質）です。自分の科目の教科書の項目名に替えてください。</small>
+          <textarea id="toc" rows="3" spellcheck="false"></textarea>
+        </label>
+        <p class="kit-label">チャットに送る文</p>
+        <pre class="prompt" id="hide-prompt"></pre>
+        <div class="kit-actions">
+          <button class="button primary" type="button" id="hide-copy">指示文をコピー</button>
+          <button class="button quiet" type="button" id="hide-reset">例に戻す</button>
+          <p class="kit-status" id="hide-status" role="status" aria-live="polite"></p>
+        </div>
+      </div>
+
+      <h3 class="block-title">実際の画面</h3>
+      <p class="block-lead">見本のノート（化学・無機物質）を1件だけ入れたノートブックで試した画面です。</p>
+      <div class="shots">
+        <figure class="shot">
+          <img src="./img/hack1_first_reply.jpg" width="590" height="559" alt="Gemini Notebook のチャット。表に「ハロゲン（17族）（内容は6つ）」「酸素・硫黄（16族）（内容は5つ）」など、項目名と数だけが並び、その下に「確認したい項目名を送ってください」とある画面">
+          <figcaption><span class="shot-no">1</span>指示文を送ると、項目名と中身の数だけの表が返ってきました。中身は出ていません。</figcaption>
+        </figure>
+        <figure class="shot">
+          <img src="./img/hack1_halogen.jpg" width="590" height="559" alt="「ハロゲン」と送ったあとの画面。ノートに記載されている内容は以下の6つです、と答え、1から順に単体の色と状態、酸化力、Cl2 のつくり方が番号つきで並ぶ">
+          <figcaption><span class="shot-no">2</span>「ハロゲン」と送ると、ノートに書いた6つが、ノートの言葉のまま番号つきで並びました。</figcaption>
+        </figure>
+        <figure class="shot shot--wide">
+          <img src="./img/hack1_source_number.jpg" width="670" height="559" alt="表の項目名の横にポインターを合わせたところ。ノートのハロゲンの部分が小さな窓に表示されている画面">
+          <figcaption><span class="shot-no">3</span>項目名の横の小さな数字は出典の印です。ポインターを合わせると、ノートの中身が見えてしまいます。思い出すまでは触れないようにします。</figcaption>
+        </figure>
+      </div>
+
+      <h3 class="block-title">うまくいかないとき</h3>
+      <div class="fixes">
+        <div class="fix"><h4>数え方に迷う</h4><p>数は、返ってくる番号の数です。1つの番号に色や状態がいくつか入っていても、まとめて1つと数えます。一部を言い落とした番号や、取り違えた番号があれば、その項目は×にします。</p></div>
+        <div class="fix"><h4>「ノートに記載なし」と出た</h4><p>まず元のノートを開きます。書いてあるのに読まれていなければ、写真を撮り直すか、その部分を打ち込んで入れ直します。本当に抜けていれば、教科書で調べてノートに書き足し、ソースを入れ替えてから指示文を送り直します。</p></div>
+        <div class="fix"><h4>中身がノートと違う</h4><p>写真のノートでは、AIが字を読み違えることがあります。元のノートと見比べ、違っていれば撮り直すか、その部分を打ち込みます。</p></div>
+        <div class="fix"><h4>ノートの誤りがそのまま出た</h4><p>返ってくる中身はノートの言葉のままなので、ノートの誤りは直されません。迷ったら教科書で確かめ、食い違えば教科書を正しいとします。</p></div>
+      </div>
+    </section>
+
+    
+    <section class="hack" id="hack2" aria-labelledby="hack2-title">
+      <div class="section-heading">
+        <span>Study Hack 2</span>
+        <h2 id="hack2-title">自分がミスしやすい計算を、毎朝新しい数値で解く</h2>
+        <p>Gemini のチャットを使います。問題には検算の方法が添えられ、答えは「答え合わせ」と送るまで出ません。</p>
+      </div>
+
+      <ol class="steps">
+        <li><strong>ミスを3つ書いて送る</strong><span>下で、手を滑らせやすい計算を3つ、どこで何を間違えるかまで書き替えて、指示文の全文を送ります。</span></li>
+        <li><strong>解いて検算する</strong><span>解き終えたら、添えられた方法で検算します。合わなかった問題だけを解き直し、その番号を控えます。</span></li>
+        <li><strong>答え合わせ</strong><span>「答え合わせ」と送ります。答えが食い違うときや解けないときは、教科書の公式で解き直し、初めて知った自分の×の番号だけを別に控えます。</span></li>
+        <li><strong>翌朝</strong><span>「今日の分。昨日の×は4と5でした。」のように、控えた番号をまとめて同じチャットに送ります。間違えた計算を多めにした、新しい数値の問題が出てきます。</span></li>
+      </ol>
+
+      <div class="kit" id="kit-drill">
+        <h3 class="kit-title">指示文を作る</h3>
+        <p class="kit-hint">「単元：どの式で、何を間違えるか」の形で書きます。例は数学です。</p>
+        <div class="miss-fields">
+          <label class="field" for="miss1">ミス1<input class="miss-input" id="miss1" type="text" spellcheck="false"></label>
+          <label class="field" for="miss2">ミス2<input class="miss-input" id="miss2" type="text" spellcheck="false"></label>
+          <label class="field" for="miss3">ミス3<input class="miss-input" id="miss3" type="text" spellcheck="false"></label>
+        </div>
+        <p class="kit-label">チャットに送る文</p>
+        <pre class="prompt" id="drill-prompt"></pre>
+        <div class="kit-actions">
+          <button class="button primary" type="button" id="drill-copy">指示文をコピー</button>
+          <button class="button quiet" type="button" id="drill-reset">例に戻す</button>
+          <p class="kit-status" id="drill-status" role="status" aria-live="polite"></p>
+        </div>
+      </div>
+
+      <h3 class="block-title">返ってきた問題</h3>
+      <p class="block-lead">例の指示文を Gemini のアプリ（既定のモデル）に送って返ってきた8題です。数式の見た目だけを整えています。</p>
+      <div class="paper reply" data-reply="day1"></div>
+      <p class="after-note">第3問は、解けない問題でした（下の「AIの答えが間違っていたとき」）。</p>
+
+      <h4 class="sub-title">翌朝、「今日の分。昨日の×は4と5でした。」と送ったとき</h4>
+      <div class="paper reply reply--short reply--plain" data-reply="day2Head"></div>
+      <p class="after-note">三角関数が3題から4題に増え、数値はすべて新しくなりました。</p>
+
+      <div class="kit log" id="log">
+        <h3 class="kit-title">×を控える</h3>
+        <p class="kit-hint">検算で見つけた×と、答え合わせで初めて知った×を、日ごとに分けて控えます。本番には答え合わせがないので、減らしたいのは右の列の×です。</p>
+        <form class="log-form" id="log-form">
+          <label class="field" for="log-date">日付<input id="log-date" type="date"></label>
+          <label class="field" for="log-kensan">検算で見つけた×<small>問題の番号</small><input id="log-kensan" type="text" inputmode="numeric" placeholder="例：4" autocomplete="off"></label>
+          <label class="field" for="log-kotae">答え合わせで初めて知った×<small>自分の×とわかった番号だけ</small><input id="log-kotae" type="text" inputmode="numeric" placeholder="例：5" autocomplete="off"></label>
+          <button class="button primary" type="submit">控える</button>
+        </form>
+        <p class="kit-status" id="log-status" role="status" aria-live="polite"></p>
+        <p class="log-empty" id="log-empty">まだ記録がありません。</p>
+        <div class="table-scroll">
+          <table class="log-table" id="log-table" hidden>
+            <thead><tr><th scope="col">日付</th><th scope="col">検算で見つけた×</th><th scope="col" class="col-later">答え合わせで初めて知った×</th></tr></thead>
+            <tbody id="log-body"></tbody>
+          </table>
+        </div>
+        <div class="morning">
+          <p class="kit-label">翌朝に送る文<span class="morning-from" id="morning-from"></span></p>
+          <p class="morning-text" id="morning-text"></p>
+          <div class="kit-actions">
+            <button class="button" type="button" id="morning-copy">この文をコピー</button>
+            <button class="button quiet" type="button" id="log-clear">記録をすべて消す</button>
+            <p class="kit-status" id="morning-status" role="status" aria-live="polite"></p>
+          </div>
+        </div>
+        <p class="log-local">記録は、この端末のブラウザの中にだけ残ります。</p>
+      </div>
+
+      <h3 class="block-title">うまくいかないとき</h3>
+      <div class="fixes fixes--wide">
+        <div class="fix">
+          <h4>「まだ学習中です」と断られた</h4>
+          <p>試したときは、10通のうち5通がこのように断られました。</p>
+          <p class="quote-ai" id="refusal"></p>
+          <p>同じ文をもう一度送ります。既定のモデルでは、断られた2回とも、送り直すと返ってきました。</p>
+        </div>
+        <div class="fix">
+          <h4>前と同じ問題が出る</h4>
+          <p>チャットを新しくすると、前と同じ問題に戻ることがあります。別々に始めた3回とも、1日目に <span data-inline>$(2x - 3y)^3$</span> と <span data-inline>$\sqrt{3}\sin\theta - \cos\theta$</span> が出ました。毎朝、同じチャットで続けます。</p>
+        </div>
+      </div>
+
+      <div class="ai-errors">
+        <h4 class="sub-title">AIの答えが間違っていたとき</h4>
+        <p>アプリが出した16題のうち4題で、答えの欄に誤りがありました。2つを紹介します。</p>
+
+        <article class="err">
+          <h5 class="err-title"><span class="err-tag">1日目 第3問</span>答えの式を代入すると、元の式と合わない</h5>
+          <div class="paper reply reply--short" data-reply="err1Problem"></div>
+          <p class="err-label">「答え合わせ」で返ってきた答え</p>
+          <div class="paper reply reply--short" data-reply="err1Answer"></div>
+          <p>添えられた検算どおり <span data-inline>$x = 3$</span> を代入すると、元の式は108、答えの式は99で合いません。この式は、有理数の範囲では因数分解できない式でした。答え合わせの最後に、AI自身もこう書いています。</p>
+          <div class="paper reply reply--short" data-reply="err1Note"></div>
+        </article>
+
+        <article class="err">
+          <h5 class="err-title"><span class="err-tag">2日目 第7問</span>検算は通るのに、答えが食い違う</h5>
+          <div class="paper reply reply--short" data-reply="err2Problem"></div>
+          <p class="err-label">「答え合わせ」で返ってきた答え</p>
+          <div class="paper reply reply--short" data-reply="err2Answer"></div>
+          <p>答えの欄は156ですが、途中の式を最後までたどると78で、AIもあとから訂正しています。添えられた検算（正の値で、500より小さい）は、156でも78でも通ります。検算が通っても答えが食い違うときは、教科書の公式で解き直し、どちらが正しいかを決めてから×を控えます。</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="before-use" aria-labelledby="before-title">
+      <h2 class="section-label" id="before-title">使う前に</h2>
+      <ul>
+        <li>画面と返ってきた文面は、2026年12月5日に試したときのものです。ボタンや表示の名前は変わることがあります。</li>
+        <li>AIの問題や答えには誤りが混じります。食い違ったら、教科書の公式で確かめます。</li>
+      </ul>
+    </section>
+  </main>
+
+  <footer class="site-footer page-width"><span>2・3月合併号「最後の総チェック」</span><a href="../">これまでの号の付録</a></footer>
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
