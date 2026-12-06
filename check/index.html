@@ -5,47 +5,75 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex">
   <meta name="theme-color" content="#ffffff">
-  <meta name="description" content="自分のノートから中身を伏せた点検表を、自分がミスしやすい計算から毎朝の計算ドリルを、AIに作ってもらう方法を、実際の画面とそのまま使える指示文で紹介します。">
+  <meta name="description" content="自分のノートをもとに復習用の点検表を作る方法と、よく間違える計算を毎朝10分練習する方法を紹介します。AIに送る指示文をコピーして試せます。">
   <title>最後の総チェック｜点検表と計算ドリルをAIで作る</title>
   <link rel="icon" href="./icon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="./style.css">
+  <link rel="stylesheet" href="./papers.css">
 </head>
 <body>
   <a class="skip-link" href="#hack1">本文へ進む</a>
   <header class="site-header page-width">
     <a class="wordmark" href="./index.html"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M6 4h14l6 6v18H6zM20 4v6h6M11 15h10M11 20h6"/><path d="M19 22l2.5 2.5L26 19" stroke-linecap="round" stroke-linejoin="round"/></svg></span><strong>最後の総チェック</strong></a>
-    <a class="button header-link" href="#log">×を控える</a>
+    <a class="button header-link" href="#log">ミスを記録する</a>
   </header>
 
   <main class="page-width">
     <section class="hero" aria-labelledby="hero-title">
-      <p class="eyebrow">2・3月合併号「最後の総チェック」</p>
-      <h1 class="hero-title" id="hero-title">最後は、<br>出せるかを確かめる。</h1>
-      <p class="hero-lead">自分のノートからは中身を伏せた点検表を、自分がミスしやすい計算からは毎朝の計算ドリルを、AIに作ってもらいます。誌面で紹介した2つの方法を、実際の画面と、そのまま使える指示文で紹介します。うまくいかなかったときの手当てもまとめました。</p>
-      <nav class="hero-nav" aria-label="この頁の中">
-        <a class="hero-card" href="#hack1"><span class="hero-card-tag">Study Hack 1</span><strong>中身を伏せた点検表</strong><span>項目名と数だけを見て、中身を言えるか</span></a>
-        <a class="hero-card" href="#hack2"><span class="hero-card-tag">Study Hack 2</span><strong>毎朝の計算ドリル</strong><span>答え合わせの前に、検算で×を見つけられるか</span></a>
-      </nav>
+      <div class="hero-copy">
+        <p class="eyebrow">2・3月合併号「最後の総チェック」</p>
+        <h1 class="hero-title" id="hero-title">入試直前の点検表と<br>朝10分の計算ドリル</h1>
+        <p class="hero-lead">「ハロゲン（17族）（内容は6つ）」。これは、化学のノートをAIに渡して作った点検表の一行です。答えを見る前に、6つとも言えるか試せます。計算を練習したい人は、もう一つの指示文によく間違える計算を3つ書いてみてください。</p>
+      </div>
+
+      <figure class="hero-visual" aria-label="点検表と計算ドリルを作って確かめる流れ">
+        <div class="hero-flow">
+          <div class="flow-art flow-art--1" data-stage="memo"></div>
+          <p class="flow-cap flow-cap--1"><strong>練習したい内容を選ぶ</strong><span class="sub">点検表なら、自分のノートから1分野。<br>ドリルなら、よく間違える計算を3つ。</span></p>
+          <div class="flow-arrow flow-arrow--1" data-arrow aria-hidden="true"></div>
+          <div class="flow-art flow-art--2" data-stage="chat"></div>
+          <p class="flow-cap flow-cap--2"><strong>AIに指示文を送る</strong><span class="sub">点検表には、項目名と数だけが並ぶ。<br>ドリルには、問題と検算の方法が載る。</span></p>
+          <div class="flow-arrow flow-arrow--2" data-arrow aria-hidden="true"></div>
+          <div class="flow-art flow-art--3" data-stage="paper"></div>
+          <p class="flow-cap flow-cap--3"><strong>答えを見ずに試す</strong><span class="sub">項目名を見て、ノートに何を書いたか思い出す。<br>計算は自分で検算してから答え合わせ。</span></p>
+        </div>
+      </figure>
+
+      <div class="hero-guide">
+        <h2 id="guide-title">点検表と計算ドリル</h2>
+        <nav class="hero-nav" aria-labelledby="guide-title">
+          <a class="hero-card" href="#hack1">
+            <span class="hero-card-art" data-card-art="checklist" aria-hidden="true"></span>
+            <span class="hero-card-copy"><span class="hero-card-tag">Study Hack 1</span><strong>中身を伏せた点検表</strong><span>ノートを閉じて、項目ごとに思い出す</span></span>
+          </a>
+          <a class="hero-card" href="#hack2">
+            <span class="hero-card-art" data-card-art="drill" aria-hidden="true"></span>
+            <span class="hero-card-copy"><span class="hero-card-tag">Study Hack 2</span><strong>毎朝の計算ドリル</strong><span>よく間違える計算を解き、検算する</span></span>
+          </a>
+        </nav>
+      </div>
     </section>
 
     
     <section class="hack" id="hack1" aria-labelledby="hack1-title">
       <div class="section-heading">
         <span>Study Hack 1</span>
-        <h2 id="hack1-title">自分のノートから、項目名と数だけの表を作る</h2>
-        <p>Gemini Notebook（旧 NotebookLM）のチャットを使います。表には項目名と中身の数だけが出て、中身は項目名を送るまで伏せられます。</p>
+        <h2 id="hack1-title">自分のノートから復習用の点検表を作る</h2>
+        <p>Gemini Notebook（旧 NotebookLM）に自分のノートを入れると、「この項目についていくつ書いたか」がわかる表を作れます。</p>
       </div>
 
       <ol class="steps">
-        <li><strong>ノートを入れる</strong><span>自分のノートから1つの分野を選び、ソースとして入れます。写真でもPDFでも、打ち込んだまとめでもかまいません。教科書や参考書の頁は入れません。</span></li>
-        <li><strong>指示文を送る</strong><span>下で目次を教科書の項目名に書き替え、指示文の全文をチャットに送ります。項目名と中身の数だけの表が返ってきます。</span></li>
-        <li><strong>言ってから送る</strong><span>項目名の横の小さな数字は出典の印で、触れると中身が見えてしまうので、思い出すまで触れません。項目ごとに、表の数を目安に中身を声に出すか紙に書き出してから、項目名を送ります。返ってきた中身と比べて、全部言えた項目に○をつけ、言えなかった項目は名前と足りなかった数を紙に控えます。</span></li>
-        <li><strong>翌日</strong><span>控えた項目をもう一度思い出し、同じチャットに項目名を送って確かめます。</span></li>
+        <li><strong>ノートを入れる</strong><span>復習したい分野を一つ選び、その分野のノートを「ソース」に追加します。写真でもPDFでも、自分で打ち込んだまとめでもかまいません。自分が書いたことを思い出す練習なので、教科書や参考書のページは入れません。</span></li>
+        <li><strong>指示文を送る</strong><span>下の「目次」の欄に、復習する範囲の項目名を教科書から写します。できた指示文をコピーし、ノートブックのチャットに貼り付けて送ってください。</span></li>
+        <li><strong>表を見て思い出す</strong><span>項目名の横の小さな数字は出典の印です。そこに触れるとノートの内容が見えてしまいます。「ハロゲン（17族）（内容は6つ）」なら、まず思い出せるだけ声に出すか紙に書いてから、「ハロゲン」と送ります。返答と比べて、全部言えたら○をつけます。4つなら「ハロゲン、あと2つ」と紙に控えます。</span></li>
+        <li><strong>翌日は、言えなかった項目から</strong><span>紙に控えた項目名を見て、昨日言えなかった分も思い出せるか試します。答えは昨日と同じチャットで確かめてください。</span></li>
       </ol>
+
+      <figure class="exam-paper" data-study-paper="checklist"></figure>
 
       <div class="kit" id="kit-hide">
         <h3 class="kit-title">指示文を作る</h3>
-        <label class="field" for="toc">目次<small>項目名を「／」で区切って並べます。例は化学（無機物質）です。自分の科目の教科書の項目名に替えてください。</small>
+        <label class="field" for="toc">目次<small>化学の目次が見本として入っています。自分の教科書を開き、復習したい項目名を「／」で区切って入力してください。</small>
           <textarea id="toc" rows="3" spellcheck="false"></textarea>
         </label>
         <p class="kit-label">チャットに送る文</p>
@@ -58,28 +86,28 @@
       </div>
 
       <h3 class="block-title">実際の画面</h3>
-      <p class="block-lead">見本のノート（化学・無機物質）を1件だけ入れたノートブックで試した画面です。</p>
+      <p class="block-lead">化学の「無機物質」についてまとめたノートを一つ入れて試しました。</p>
       <div class="shots">
         <figure class="shot">
-          <img src="./img/hack1_first_reply.jpg" width="590" height="559" alt="Gemini Notebook のチャット。表に「ハロゲン（17族）（内容は6つ）」「酸素・硫黄（16族）（内容は5つ）」など、項目名と数だけが並び、その下に「確認したい項目名を送ってください」とある画面">
-          <figcaption><span class="shot-no">1</span>指示文を送ると、項目名と中身の数だけの表が返ってきました。中身は出ていません。</figcaption>
+          <img src="./img/hack1_first_reply.jpg" width="590" height="559" alt="点検表の抜粋。ハロゲン（17族）は6つ、酸素・硫黄（16族）は5つ。表の下に、確認したい項目名を送るよう案内がある。">
+          <figcaption><span class="shot-no">1</span>最初の返答です。ハロゲンの行には「内容は6つ」とだけ書いてあります。</figcaption>
         </figure>
         <figure class="shot">
-          <img src="./img/hack1_halogen.jpg" width="590" height="559" alt="「ハロゲン」と送ったあとの画面。ノートに記載されている内容は以下の6つです、と答え、1から順に単体の色と状態、酸化力、Cl2 のつくり方が番号つきで並ぶ">
-          <figcaption><span class="shot-no">2</span>「ハロゲン」と送ると、ノートに書いた6つが、ノートの言葉のまま番号つきで並びました。</figcaption>
+          <img src="./img/hack1_halogen.jpg" width="590" height="559" alt="「ハロゲン」と送った後の返答。「単体の色と状態」「酸化力」などがノートの言葉で番号順に並んでいる。">
+          <figcaption><span class="shot-no">2</span>「ハロゲン」と送ると、ノートに書いた6つの内容が、もとの言葉のまま番号順に並びました。</figcaption>
         </figure>
         <figure class="shot shot--wide">
-          <img src="./img/hack1_source_number.jpg" width="670" height="559" alt="表の項目名の横にポインターを合わせたところ。ノートのハロゲンの部分が小さな窓に表示されている画面">
-          <figcaption><span class="shot-no">3</span>項目名の横の小さな数字は出典の印です。ポインターを合わせると、ノートの中身が見えてしまいます。思い出すまでは触れないようにします。</figcaption>
+          <img src="./img/hack1_source_number.jpg" width="670" height="559" alt="「ハロゲン」の横の出典番号にポインターを合わせると、ノートの該当箇所が小さな窓に表示される。">
+          <figcaption><span class="shot-no">3</span>項目名の横の小さな数字にポインターを合わせると、元のノートの該当箇所が表示されます。</figcaption>
         </figure>
       </div>
 
       <h3 class="block-title">うまくいかないとき</h3>
       <div class="fixes">
-        <div class="fix"><h4>数え方に迷う</h4><p>数は、返ってくる番号の数です。1つの番号に色や状態がいくつか入っていても、まとめて1つと数えます。一部を言い落とした番号や、取り違えた番号があれば、その項目は×にします。</p></div>
-        <div class="fix"><h4>「ノートに記載なし」と出た</h4><p>まず元のノートを開きます。書いてあるのに読まれていなければ、写真を撮り直すか、その部分を打ち込んで入れ直します。本当に抜けていれば、教科書で調べてノートに書き足し、ソースを入れ替えてから指示文を送り直します。</p></div>
-        <div class="fix"><h4>中身がノートと違う</h4><p>写真のノートでは、AIが字を読み違えることがあります。元のノートと見比べ、違っていれば撮り直すか、その部分を打ち込みます。</p></div>
-        <div class="fix"><h4>ノートの誤りがそのまま出た</h4><p>返ってくる中身はノートの言葉のままなので、ノートの誤りは直されません。迷ったら教科書で確かめ、食い違えば教科書を正しいとします。</p></div>
+        <div class="fix"><h4>どこまで言えたら「1つ」？</h4><p>AIの返答には番号がついています。同じ番号に色と状態が書いてあれば、両方言えて1つです。色を言い忘れたり、状態を取り違えたりしたら、その分は「あと1つ」と控えます。</p></div>
+        <div class="fix"><h4>「ノートに記載なし」と出た</h4><p>元のノートを開き、その項目があるか確かめてください。書いてあるのにAIが拾えなかったときは、その部分を撮り直すか、文字で入力します。ノートに書き忘れていたときは、教科書で調べて書き足します。どちらも直したものをソースに入れ直し、もう一度指示文を送ってください。</p></div>
+        <div class="fix"><h4>ノートと違う言葉が返ってきた</h4><p>手書きのノートは、AIが文字を読み違えることがあります。元のノートを見て、読み違えた箇所があれば、そこを撮り直すか文字で入力してください。</p></div>
+        <div class="fix"><h4>ノートの誤りがそのまま出た</h4><p>この指示文ではノートの言葉をそのまま返すよう頼んでいます。ノートに書き間違いがあれば、返答にも残ります。おかしいと思ったら教科書で確かめ、ノートを直してください。</p></div>
       </div>
     </section>
 
@@ -87,20 +115,22 @@
     <section class="hack" id="hack2" aria-labelledby="hack2-title">
       <div class="section-heading">
         <span>Study Hack 2</span>
-        <h2 id="hack2-title">自分がミスしやすい計算を、毎朝新しい数値で解く</h2>
-        <p>Gemini のチャットを使います。問題には検算の方法が添えられ、答えは「答え合わせ」と送るまで出ません。</p>
+        <h2 id="hack2-title">よく間違える計算を、毎朝10分練習する</h2>
+        <p>Geminiのチャットで7〜8題のドリルを作ります。最初に届くのは問題と検算の方法だけ。解答は「答え合わせ」と送ってから読みます。</p>
       </div>
 
       <ol class="steps">
-        <li><strong>ミスを3つ書いて送る</strong><span>下で、ミスしやすい計算を3つ、どの操作で何を間違えるのかまで書き替えて、指示文の全文を送ります。</span></li>
-        <li><strong>解いて検算する</strong><span>問題には検算の方法が添えられているので、解き終えたらまずそれで確かめ、合わなかった問題だけを解き直して番号を控えます。</span></li>
-        <li><strong>答え合わせ</strong><span>それから「答え合わせ」と送ります。食い違ったときや解けないときは教科書の公式で解き直し、そこで初めてわかった自分の×は別に控えます。</span></li>
-        <li><strong>翌朝</strong><span>同じチャットで、控えた番号をまとめて「今日の分。昨日の×は4と5でした。」のように送ります。間違えた計算が多めに入った問題が、新しい数値で返ってきます。</span></li>
+        <li><strong>よく間違える計算を3つ書く</strong><span>下の記入欄に「部分積分で符号を間違える」のように、どこで何を間違えるかを書きます。できた指示文をコピーして、Geminiに送ります。</span></li>
+        <li><strong>解いて検算する</strong><span>解き終えたら、各問に添えてある方法で検算し、間違いに気づいた問題だけを解き直します。その番号を控えます。</span></li>
+        <li><strong>答えを確かめる</strong><span>「答え合わせ」と送ります。解けないときや答えが食い違うときは、教科書の公式で解き直します。ここで初めて自分のミスに気づいたら、その問題の番号を別に控えます。</span></li>
+        <li><strong>翌朝、同じチャットを開く</strong><span>たとえば4番と5番を間違えたなら、「今日の分。昨日の×は4と5でした。」と送ります。前日に間違えた計算が、新しい数値で多めに出ます。</span></li>
       </ol>
+
+      <figure class="exam-paper" data-study-paper="drill"></figure>
 
       <div class="kit" id="kit-drill">
         <h3 class="kit-title">指示文を作る</h3>
-        <p class="kit-hint">「単元：どの式で、何を間違えるか」の形で書きます。例は数学です。</p>
+        <p class="kit-hint">「定積分：置換積分で区間を変え忘れる」のように、単元名と自分がよくする間違いを書いてください。</p>
         <div class="miss-fields">
           <label class="field" for="miss1">ミス1<input class="miss-input" id="miss1" type="text" spellcheck="false"></label>
           <label class="field" for="miss2">ミス2<input class="miss-input" id="miss2" type="text" spellcheck="false"></label>
@@ -116,28 +146,28 @@
       </div>
 
       <h3 class="block-title">返ってきた問題</h3>
-      <p class="block-lead">例の指示文を Gemini のアプリ（既定のモデル）に送って返ってきた8題です。数式の見た目だけを整えています。</p>
+      <p class="block-lead">見本の指示文をGeminiアプリの既定のモデルに送ったところ、次の8題が返ってきました。読みやすいように数式の表示だけ整えています。</p>
       <div class="paper reply" data-reply="day1"></div>
-      <p class="after-note">第3問は、解けない問題でした（下の「AIの答えが間違っていたとき」）。</p>
+      <p class="after-note">第3問は、指示どおりに因数分解できません。<a href="#err-factor">第3問の答えを検算する</a></p>
 
       <h4 class="sub-title">続けて「今日の分。昨日の×は4と5でした。」と送ったとき</h4>
       <div class="paper reply reply--short reply--plain" data-reply="day2Head"></div>
-      <p class="after-note">三角関数が3題から4題に増え、数値はすべて新しくなりました。</p>
+      <p class="after-note">4番と5番はどちらも三角関数の問題です。次のドリルでは三角関数が3題から4題に増え、問題に使われた数値もすべて変わりました。</p>
 
       <div class="kit log" id="log">
-        <h3 class="kit-title">×を控える</h3>
-        <p class="kit-hint">検算で見つけた×と、答え合わせで初めてわかった×を、日ごとに分けて控えます。本番には答え合わせがないので、減らしたいのは右の列の×です。</p>
+        <h3 class="kit-title">ミスを記録する</h3>
+        <p class="kit-hint">たとえば、4番の符号ミスには検算で気づき、5番は答えを見るまで間違いに気づかなかったとします。その場合、4と5は別々の欄に入れます。記録すると、翌朝チャットに送る文ができます。</p>
         <form class="log-form" id="log-form">
           <label class="field" for="log-date">日付<input id="log-date" type="date"></label>
-          <label class="field" for="log-kensan">検算で見つけた×<small>問題の番号</small><input id="log-kensan" type="text" inputmode="numeric" placeholder="例：4" autocomplete="off"></label>
-          <label class="field" for="log-kotae">答え合わせで初めてわかった×<small>自分の×だった番号だけ</small><input id="log-kotae" type="text" inputmode="numeric" placeholder="例：5" autocomplete="off"></label>
-          <button class="button primary" type="submit">控える</button>
+          <label class="field" for="log-kensan">検算で気づいた<small>問題の番号</small><input id="log-kensan" type="text" inputmode="numeric" placeholder="例：4" autocomplete="off"></label>
+          <label class="field" for="log-kotae">答え合わせで気づいた<small>自分が間違えた問題の番号</small><input id="log-kotae" type="text" inputmode="numeric" placeholder="例：5" autocomplete="off"></label>
+          <button class="button primary" type="submit">記録する</button>
         </form>
         <p class="kit-status" id="log-status" role="status" aria-live="polite"></p>
         <p class="log-empty" id="log-empty">まだ記録がありません。</p>
         <div class="table-scroll">
           <table class="log-table" id="log-table" hidden>
-            <thead><tr><th scope="col">日付</th><th scope="col">検算で見つけた×</th><th scope="col" class="col-later">答え合わせで初めてわかった×</th></tr></thead>
+            <thead><tr><th scope="col">日付</th><th scope="col">検算で気づいた</th><th scope="col" class="col-later">答え合わせで気づいた</th></tr></thead>
             <tbody id="log-body"></tbody>
           </table>
         </div>
@@ -150,42 +180,42 @@
             <p class="kit-status" id="morning-status" role="status" aria-live="polite"></p>
           </div>
         </div>
-        <p class="log-local">記録は、この端末のブラウザの中にだけ残ります。</p>
+        <p class="log-local">記録は、いま使っているブラウザに保存されます。</p>
       </div>
 
       <h3 class="block-title">うまくいかないとき</h3>
       <div class="fixes fixes--wide">
         <div class="fix">
           <h4>「まだ学習中です」と断られた</h4>
-          <p>試したときは、10通のうち5通がこのように断られました。</p>
+          <p>今回試したときは、10回のうち5回、次のような返事がありました。</p>
           <p class="quote-ai" id="refusal"></p>
-          <p>同じ文をもう一度送ります。既定のモデルでは、断られた2回とも、送り直すと返ってきました。</p>
+          <p>同じ文をもう一度送ってみてください。既定のモデルで試したときは、断られた2回とも、送り直すと問題や解答が返ってきました。</p>
         </div>
         <div class="fix">
           <h4>前と同じ問題が出る</h4>
-          <p>チャットを新しくすると、前と同じ問題に戻ることがあります。別々に始めた3回とも、1日目に <span data-inline>$(2x - 3y)^3$</span> と <span data-inline>$\sqrt{3}\sin\theta - \cos\theta$</span> が出ました。毎朝、同じチャットで続けます。</p>
+          <p>新しいチャットを開くたびに、似た問題が出ることがあります。別々のチャットで3回試すと、最初のドリルには毎回 <span data-inline>$(2x - 3y)^3$</span> と <span data-inline>$\sqrt{3}\sin\theta - \cos\theta$</span> が出ました。前日のミスを伝えるときは、昨日使ったチャットを開いてください。</p>
         </div>
       </div>
 
       <div class="ai-errors">
         <h4 class="sub-title">AIの答えが間違っていたとき</h4>
-        <p>アプリが出した16題のうち4題で、答えの欄に誤りがありました。2つを紹介します。</p>
+        <p>今回解いた16題のうち、解答欄に誤りがあったのは4題です。そのうちの2題を見てみましょう。</p>
 
         <article class="err">
-          <h5 class="err-title"><span class="err-tag">1日目 第3問</span>答えの式を代入すると、元の式と合わない</h5>
+          <h5 class="err-title" id="err-factor"><span class="err-tag">1日目 第3問</span>同じ値を代入しても、元の式と答えの値が違う</h5>
           <div class="paper reply reply--short" data-reply="err1Problem"></div>
           <p class="err-label">「答え合わせ」で返ってきた答え</p>
           <div class="paper reply reply--short" data-reply="err1Answer"></div>
-          <p>添えられた検算どおり <span data-inline>$x = 3$</span> を代入すると、元の式は108、答えの式は99で合いません。この式は、有理数の範囲では因数分解できない式でした。答え合わせの最後に、AI自身もこう書いています。</p>
+          <p>AIが勧めたとおり、両方の式に <span data-inline>$x = 3$</span> を代入してみます。元の式は108、答えの式は99で、一致しません。そもそも元の式は、有理数の範囲では因数分解できません。AIも解説の最後にこう書いています。</p>
           <div class="paper reply reply--short" data-reply="err1Note"></div>
         </article>
 
         <article class="err">
-          <h5 class="err-title"><span class="err-tag">2日目 第7問</span>検算は通るのに、答えが食い違う</h5>
+          <h5 class="err-title"><span class="err-tag">2日目 第7問</span>156と78のどちらも検算を通ってしまう</h5>
           <div class="paper reply reply--short" data-reply="err2Problem"></div>
           <p class="err-label">「答え合わせ」で返ってきた答え</p>
           <div class="paper reply reply--short" data-reply="err2Answer"></div>
-          <p>答えの欄は156ですが、途中の式を最後までたどると78で、AIもあとから訂正しています。添えられた検算（正の値で、500より小さい）は、156でも78でも通ります。検算が通っても答えが食い違うときは、教科書の公式で解き直し、どちらが正しいかを決めてから×を控えます。</p>
+          <p>解答欄には156とありますが、途中式のとおりに計算すると78です。AIも解説の中で78に訂正しています。「正の値で、500より小さい」という条件は、156も78も満たします。こういうときは、教科書の公式に戻って自分で計算してみてください。正しく求めた78に×をつける必要はありません。</p>
         </article>
       </div>
     </section>
@@ -193,8 +223,8 @@
     <section class="before-use" aria-labelledby="before-title">
       <h2 class="section-label" id="before-title">使う前に</h2>
       <ul>
-        <li>画面と返ってきた文面は、2026年12月5日に試したときのものです。ボタンや表示の名前は変わることがあります。</li>
-        <li>AIの問題や答えには誤りが混じります。食い違ったら、教科書の公式で確かめます。</li>
+        <li>このページの画面とAIの返答は、2026年12月5日に試したときのものです。ボタンの名前などは変わることがあります。</li>
+        <li>AIの問題や解答に誤りがあることもあります。自分の答えと違ったときは、教科書の公式で確かめてください。</li>
       </ul>
     </section>
   </main>

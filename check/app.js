@@ -1,5 +1,7 @@
 import { escape, inline, tex } from './markdown.js';
 import * as ex from './examples.js';
+import { renderHeroArt } from './art.js';
+import { renderStudyPapers } from './papers.js';
 
 const $ = (sel, root = document) => root.querySelector(sel);
 const $$ = (sel, root = document) => [...root.querySelectorAll(sel)];
@@ -50,7 +52,7 @@ async function copy(text, status) {
     ta.remove();
   }
   if (status) {
-    status.textContent = ok ? 'コピーしました。チャットの欄に貼りつけて送ります。' : 'コピーできませんでした。上の文を選んでコピーしてください。';
+    status.textContent = ok ? 'コピーしました。チャットに貼り付けて送ってください。' : 'コピーできませんでした。上の文を選択してコピーしてください。';
     clearTimeout(status._t); status._t = setTimeout(() => { status.textContent = ''; }, 6000);
   }
 }
@@ -117,7 +119,7 @@ function renderLog() {
   empty.hidden = rows.length > 0;
   $('#log-table').hidden = rows.length === 0;
   $('#morning-text').textContent = morningText(rows[0]);
-  $('#morning-from').textContent = rows[0] ? `${jpDate(rows[0].date)}の記録から` : 'まだ記録がありません';
+  $('#morning-from').textContent = rows[0] ? `${jpDate(rows[0].date)}の記録から` : '';
   $('#log-clear').hidden = rows.length === 0;
 }
 
@@ -131,7 +133,7 @@ function setupLog() {
     const rows = load().filter(r => r.date !== date);
     rows.push(row);
     const ok = save(rows);
-    $('#log-status').textContent = ok ? `${jpDate(date)}の分を控えました。` : 'このブラウザでは記録を残せませんでした。';
+    $('#log-status').textContent = ok ? `${jpDate(date)}のミスを記録しました。` : 'このブラウザでは記録を残せませんでした。';
     $('#log-kensan').value = ''; $('#log-kotae').value = '';
     renderLog();
   });
@@ -150,5 +152,7 @@ function setupLog() {
 }
 
 fill();
+renderHeroArt();
+renderStudyPapers();
 setupKits();
 setupLog();

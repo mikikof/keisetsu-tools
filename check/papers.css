@@ -1,0 +1,119 @@
+.exam-paper {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+  align-items: center;
+  width: min(100%, 840px);
+  margin: 30px auto 0;
+  padding: 12px 13px 26px;
+  color: var(--ink);
+}
+.study-sheet {
+  position: relative;
+  isolation: isolate;
+  padding: 22px 30px 20px;
+  transform: rotate(-1.2deg);
+}
+.sheet-outline {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.sheet-outline path, .sheet-circle path, .note-pencil * {
+  vector-effect: non-scaling-stroke;
+}
+.sheet-outline { stroke-width: 2px; }
+.sheet-title {
+  display: block;
+  padding-bottom: 10px;
+  border-bottom: 2px solid var(--green);
+  color: var(--green);
+  font-size: 21px;
+  font-weight: 800;
+  line-height: 1.5;
+}
+.sheet-items { margin: 5px 0 0; padding: 0; list-style: none; }
+.sheet-items li {
+  position: relative;
+  padding: 5px 0 5px 32px;
+  font-size: 17px;
+  line-height: 1.5;
+}
+.sheet-items li + li, .sheet-question + .sheet-question { border-top: 1px solid #c3d0c8; }
+.sheet-circle {
+  position: absolute;
+  left: 1px;
+  top: 50%;
+  width: 22px;
+  transform: translateY(-50%);
+  stroke-width: 2.6px;
+}
+.sheet-question { padding: 14px 0 12px; }
+.sheet-question:last-child { padding-bottom: 0; }
+.sheet-question-head { margin-bottom: 5px; font-size: 18px; line-height: 1.5; font-weight: 750; }
+.sheet-instruction { font-size: 16px; line-height: 1.85; }
+.sheet-equation { margin: 6px 0 2px; font-size: 21px; line-height: 1.5; text-align: center; }
+.sheet-instruction .frac { font-size: max(13px, .85em); }
+.study-note {
+  position: relative;
+  margin: 50px 0 0 -5px;
+  padding: 13px 20px 21px;
+  border: 2px solid var(--ink);
+  border-left: 8px solid var(--green);
+  background: #fff;
+  box-shadow: 5px 6px 0 var(--shadow);
+  transform: rotate(2deg);
+}
+.note-title {
+  display: block;
+  color: var(--green);
+  font-size: 16px;
+  font-weight: 800;
+  line-height: 1.6;
+}
+.note-entry {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: baseline;
+  gap: 8px;
+  padding: 8px 0 3px;
+  border-bottom: 1px solid #9aaca3;
+  font-size: 16px;
+  line-height: 1.6;
+}
+.note-count { color: var(--shu); font-size: 23px; font-weight: 750; transform: rotate(-4deg); }
+.note-pencil {
+  position: absolute;
+  right: 24px;
+  bottom: -16px;
+  width: 88px;
+  transform: rotate(-16deg);
+  stroke-width: 1.7px;
+}
+@media (max-width: 760px) {
+  .exam-paper {
+    grid-template-columns: minmax(0, 1fr);
+    max-width: 512px;
+    margin-top: 24px;
+    padding: 8px 9px 30px;
+  }
+  .study-sheet { padding: 17px 18px 21px; transform: rotate(-1deg); }
+  .sheet-title { padding-bottom: 8px; font-size: 17px; }
+  .sheet-items li { padding-left: 25px; font-size: 15px; }
+  .sheet-circle { width: 18px; }
+  .sheet-question-head { font-size: 16px; }
+  .sheet-instruction { font-size: 15px; }
+  .sheet-equation { font-size: 18px; }
+  .study-note {
+    justify-self: end;
+    max-width: 100%;
+    margin: -2px 1px 0 0;
+    padding: 9px 15px 15px;
+    transform: rotate(1.5deg);
+  }
+  .note-entry { gap: 14px; padding-top: 4px; font-size: 14px; }
+  .note-count { font-size: 21px; }
+  .note-pencil { width: 72px; bottom: -14px; }
+}
